@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Questionário - Descubra seu Futuro</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📝 Questionário</h1>
+
+        <p class="subtitle">
+            Responda às três perguntas e descubra
+            possibilidades para o seu futuro!
+        </p>
+
+        {% if erro %}
+            <p class="erro">{{ erro }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('resultado') }}" method="POST">
+
+            <!-- PERGUNTA 1 -->
+
+            <div class="pergunta">
+
+                <span class="numero">01</span>
+
+                <label for="idade">
+                    Quantos anos você tem?
+                </label>
+
+                <input
+                    type="number"
+                    id="idade"
+                    name="idade"
+                    min="13"
+                    max="100"
+                    placeholder="Digite sua idade..."
+                    required
+                >
+
+            </div>
+
+            <!-- PERGUNTA 2 -->
+
+            <div class="pergunta">
+
+                <span class="numero">02</span>
+
+                <label>
+                    Em quais áreas você tem mais facilidade?
+                </label>
+
+                <p class="dica">
+                    Escolha no máximo 3 áreas.
+                </p>
+
+                <div class="opcoes">
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="matematica">
+                        Matemática e Ciências Exatas
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="linguagens">
+                        Linguagens e Comunicação
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="artes">
+                        Artes e Criatividade
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="tecnologia">
+                        Tecnologia
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="biologia">
+                        Biologia e Natureza
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="humanas">
+                        Ciências Humanas
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="esportes">
+                        Esportes e Movimento
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox"
+                        name="areas" value="administracao">
+                        Administração e Negócios
+                    </label>
+
+                </div>
+
+                <p class="contador">
+                    <span id="quantidade">0</span>/3 áreas selecionadas
+                </p>
+
+            </div>
+
+            <!-- PERGUNTA 3 -->
+
+            <div class="pergunta">
+
+                <span class="numero">03</span>
+
+                <label for="hobby">
+                    O que você gosta de fazer?
+                </label>
+
+                <p class="dica">
+                    Conte sobre seus hobbies e interesses.
+                </p>
+
+                <textarea
+                    id="hobby"
+                    name="hobby"
+                    maxlength="500"
+                    placeholder="Ex: gosto de desenhar, jogar, cozinhar, programar..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <button type="submit">
+                Descobrir meu caminho 🚀
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('inicio') }}" class="voltar">
+            ← Voltar para o início
+        </a>
+
+    </div>
+
+    <!-- SCRIPT PARA LIMITAR A 3 ÁREAS -->
+
+    <script>
+
+        const checkboxes = document.querySelectorAll(
+            'input[name="areas"]'
+        );
+
+        const quantidade = document.getElementById("quantidade");
+
+        function atualizarAreas() {
+
+            const selecionados = document.querySelectorAll(
+                'input[name="areas"]:checked'
+            );
+
+            quantidade.textContent = selecionados.length;
+
+            checkboxes.forEach((checkbox) => {
+
+                if (!checkbox.checked) {
+                    checkbox.disabled = selecionados.length >= 3;
+                }
+
+            });
+
+        }
+
+        checkboxes.forEach((checkbox) => {
+            checkbox.addEventListener("change", atualizarAreas);
+        });
+
+        atualizarAreas();
+
+    </script>
+
+</body>
+</html>

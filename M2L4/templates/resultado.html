@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Resultado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="pagina-resultado">
+
+    <header class="cabecalho">
+        <h1>✨ Seu resultado!</h1>
+        <p>Descubra algumas possibilidades que combinam com você.</p>
+    </header>
+
+    <main class="container resultado-container">
+
+        <section class="mensagem-resultado">
+            <h2>Que legal conhecer um pouco sobre você!</h2>
+            <p>
+                Com base nas suas respostas, separamos algumas ideias
+                de profissões e atividades que você pode gostar.
+            </p>
+            <p><strong>Sua idade:</strong> {{ idade }} anos</p>
+        </section>
+
+        {% for area in areas %}
+        <section class="resultado-card">
+
+            <h2>🌟 {{ area.nome }}</h2>
+
+            <div class="resultado-conteudo">
+                <div>
+                    <h3>💼 Profissões que você pode explorar</h3>
+                    <ul>
+                        {% for profissao in area.profissoes %}
+                            <li>{{ profissao }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>🎯 Atividades que podem combinar com você</h3>
+                    <ul>
+                        {% for atividade in area.atividades %}
+                            <li>{{ atividade }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+        {% endfor %}
+
+        <section class="hobby-box">
+            <h2>🎨 Sobre seus hobbies</h2>
+            <p>Você contou que gosta de:</p>
+            <p class="hobby-texto">{{ hobby }}</p>
+            <p>
+                Seus hobbies também podem ajudar você a descobrir
+                novos interesses e possibilidades!
+            </p>
+        </section>
+
+        <section class="mensagem-final">
+            <h2>🚀 Continue descobrindo!</h2>
+            <p>
+                Essas sugestões são apenas ideias para explorar.
+                Você não precisa escolher uma profissão agora.
+                Experimente coisas novas e descubra o que faz você feliz!
+            </p>
+        </section>
+
+        <div class="botoes-resultado">
+            <a href="{{ url_for('formulario') }}" class="botao">
+                Responder novamente
+            </a>
+
+            <a href="{{ url_for('inicio') }}" class="botao botao-secundario">
+                Voltar ao início
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Feito para ajudar você a descobrir novas possibilidades! 💜</p>
+    </footer>
+
+</body>
+</html>

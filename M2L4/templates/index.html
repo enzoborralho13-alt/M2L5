@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descubra Seus Caminhos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="pagina-inicial">
+
+    <header class="cabecalho">
+        <h1>✨ Descubra Seus Caminhos</h1>
+        <p>Um mundo de possibilidades começa com você!</p>
+    </header>
+
+    <main class="container">
+        <section class="inicio-card">
+            <div class="emoji-principal">🌈</div>
+
+            <h2>Quais são seus talentos e interesses?</h2>
+
+            <p>
+                Responda a algumas perguntinhas sobre você e descubra
+                profissões e atividades que talvez combinem com seus
+                interesses.
+            </p>
+
+            <p>
+                Não existe resposta certa ou errada. O importante é
+                se conhecer e explorar novas possibilidades!
+            </p>
+
+            <a href="{{ url_for('formulario') }}" class="botao">
+                Começar agora
+            </a>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>✨ Seu futuro tem muitas possibilidades!</p>
+    </footer>
+
+</body>
+</html>
